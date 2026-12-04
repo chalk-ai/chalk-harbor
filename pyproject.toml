@@ -9,7 +9,7 @@ requires-python = ">=3.12,<3.15"
 dependencies = [
     "chalkcompute>=2.13",
     "dockerfile-parse>=2.0",
-    "harbor>=0.23",
+    "harbor>=0.26",
     "opentelemetry-api>=1.20",
 ]
 
