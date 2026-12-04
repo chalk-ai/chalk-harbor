@@ -123,7 +123,8 @@ class ChalkSandboxEnvironment(BaseEnvironment):
         return "chalk-sandbox"
 
     @classmethod
-    def preflight(cls) -> None:
+    def preflight(cls, kwargs: dict[str, Any] | None = None) -> None:
+        super().preflight(kwargs)
         # Resolving a client exercises the same credential lookup the trials will use
         # (CHALK_CLIENT_ID/SECRET, CHALK_WEB_IDENTITY_TOKEN_FILE, or `chalk login`).
         SandboxClient.from_env().close()

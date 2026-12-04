@@ -213,3 +213,14 @@ def test_the_same_files_always_embed_as_the_same_step(tmp_path: Path) -> None:
         assert names == [".", "./a.py", "./lib", "./lib/b.py"]
         assert {member.mtime for member in tar.getmembers()} == {0}
         assert tar.extractfile("./lib/b.py").read() == b"b = 2\n"
+
+
+def test_preflight_accepts_harbor_kwargs(monkeypatch):
+    # Harbor >= 0.26 calls env_class.preflight(kwargs=...) before queueing trials.
+    closed = []
+    monkeypatch.setattr(
+        "chalk_harbor.environment.SandboxClient.from_env",
+        lambda: type("Client", (), {"close": lambda self: closed.append(True)})(),
+    )
+    ChalkSandboxEnvironment.preflight(kwargs={})
+    assert closed == [True]
